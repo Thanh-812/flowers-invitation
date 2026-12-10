@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>Ưu Đãi Đặc Biệt 12.12 ✨</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Tải Google Font Be Vietnam Pro & Dancing Script hỗ trợ tiếng Việt sắc nét -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Be Vietnam Pro"', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        darkBg: '#090512',
+                        roseGlow: '#ff4d8d',
+                        violetGlow: '#a855f7',
+                        emeraldGlow: '#2dd4bf',
+                        goldAccent: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Thiết lập chuẩn màn hình dọc iPhone Dynamic Island (19.5:9) */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100dvh;
+            overflow: hidden;
+            background-color: #05020a;
+            color: #ffffff;
+            font-family: 'Be Vietnam Pro', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Khung hiển thị full màn hình trên iPhone, mô phỏng tỉ lệ 19.5:9 nếu xem trên màn hình lớn */
+        #mobile-viewport {
+            position: relative;
+            width: 100%;
+            height: 100dvh;
+            max-width: 100%;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 15%, #261242 0%, #0d071c 62%, #06030e 100%);
+        }
+
+        @media (min-width: 520px) {
+            #mobile-viewport {
+                width: min(414px, 46.15dvh);
+                height: min(92dvh, 896px);
+                border-radius: 48px;
+                border: 2px solid rgba(255, 255, 255, 0.18);
+                box-shadow: 0 30px 90px rgba(0, 0, 0, 0.92),
+                            0 0 60px rgba(255, 77, 141, 0.22);
+            }
+        }
+
+        /* Nền cực quang mềm mại */
+        .ambient-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.42;
+            will-change: transform;
+            animation: floatOrb 11s infinite alternate ease-in-out;
+        }
+
+        .orb-1 {
+            width: 280px;
+            height: 280px;
+            background: radial-gradient(circle, rgba(255, 77, 141, 0.65) 0%, rgba(255, 77, 141, 0) 70%);
+            top: -40px;
+            left: -50px;
+        }
+
+        .orb-2 {
+            width: 310px;
+            height: 310px;
+            background: radial-gradient(circle, rgba(168, 85, 247, 0.58) 0%, rgba(168, 85, 247, 0) 70%);
+            bottom: -50px;
+            right: -50px;
+            animation-delay: -5s;
+        }
+
+        @keyframes floatOrb {
+            0% { transform: translate3d(0, 0, 0) scale(1); }
+            100% { transform: translate3d(22px, 28px, 0) scale(1.12); }
+        }
+
+        /* Hiệu ứng kính mờ sang trọng (Glassmorphism) mượt mà trên iOS Safari */
+        .glass-card {
+            background: rgba(25, 14, 46, 0.72);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.75),
+                        inset 0 1px 0 0 rgba(255, 255, 255, 0.2);
+        }
+
+        /* Hiệu ứng ánh kim lấp lánh (Holographic Shimmer) cho Thẻ Voucher Tầng 2 */
+        .holo-voucher {
+            position: relative;
+            overflow: hidden;
+        }
+        .holo-voucher::before {
+            content: '';
+            position: absolute;
+            top: -35%;
+            left: 0;
+            width: 65%;
+            height: 170%;
+            background: linear-gradient(
+                105deg,
+                transparent 20%,
+                rgba(255, 255, 255, 0.08) 40%,
+                rgba(255, 192, 235, 0.22) 50%,
+                rgba(165, 243, 252, 0.14) 60%,
+                transparent 80%
+            );
+            will-change: transform;
+            animation: holoSweep 4.2s infinite ease-in-out;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes holoSweep {
+            0% { transform: translate3d(-160%, 0, 0) rotate(20deg); }
+            55%, 100% { transform: translate3d(320%, 0, 0) rotate(20deg); }
+        }
+
+        /* Xử lý vùng an toàn chuẩn Dynamic Island (~59px) & Home Indicator (~34px) */
+        .step-screen {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding-top: max(env(safe-area-inset-top, 59px), 56px);
+            padding-bottom: max(env(safe-area-inset-bottom, 34px), 28px);
+            padding-left: max(env(safe-area-inset-left, 0px), 1.25rem);
+            padding-right: max(env(safe-area-inset-right, 0px), 1.25rem);
+            opacity: 0;
+            visibility: hidden;
+            transform: translate3d(0, 20px, 0) scale(0.97);
+            will-change: transform, opacity;
+            transition: opacity 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+                        visibility 0.5s;
+            z-index: 10;
+        }
+
+        .step-screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translate3d(0, 0, 0) scale(1);
+            z-index: 20;
+        }
+
+        .step-screen.exit {
+            opacity: 0;
+            visibility: hidden;
+            transform: translate3d(0, -20px, 0) scale(0.97);
+            z-index: 10;
+        }
+
+        /* Nút bấm phát sáng nhịp đập chuẩn vùng ngón tay cái iPhone */
+        .pulse-btn {
+            background: linear-gradient(135deg, #ff4d8d 0%, #c026d3 100%);
+            box-shadow: 0 8px 26px rgba(255, 77, 141, 0.55);
+            animation: pulseGlow 2.2s infinite ease-in-out;
+            transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1);
+            min-height: 56px;
+        }
+
+        .pulse-btn:active {
+            transform: scale(0.95);
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 6px 22px rgba(255, 77, 141, 0.5), 0 0 36px rgba(168, 85, 247, 0.25);
+            }
+            50% {
+                box-shadow: 0 8px 32px rgba(255, 77, 141, 0.85), 0 0 54px rgba(168, 85, 247, 0.45);
+            }
+        }
+
+        /* Hiệu ứng khuyết tròn hai bên vé Voucher 12.12 */
+        .voucher-cutout {
+            position: relative;
+        }
+        .voucher-cutout::before,
+        .voucher-cutout::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 24px;
+            height: 24px;
+            background-color: #140b26;
+            border-radius: 50%;
+            transform: translateY(-50%);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            z-index: 3;
+        }
+        .voucher-cutout::before {
+            left: -28px;
+        }
+        .voucher-cutout::after {
+            right: -28px;
+        }
+
+        /* Chữ viết tay phát sáng trang cuối với nhịp tim nhẹ */
+        .neon-love-text {
+            background: linear-gradient(180deg, #ffffff 10%, #ff85b3 55%, #fde047 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 16px rgba(255, 77, 141, 0.85))
+                    drop-shadow(0 0 32px rgba(168, 85, 247, 0.65));
+            will-change: transform;
+            animation: heartbeatText 2.4s ease-in-out infinite;
+        }
+
+        @keyframes heartbeatText {
+            0%, 100% { transform: scale3d(1, 1, 1); }
+            14% { transform: scale3d(1.06, 1.06, 1); }
+            28% { transform: scale3d(1, 1, 1); }
+            42% { transform: scale3d(1.04, 1.04, 1); }
+            70% { transform: scale3d(1, 1, 1); }
+        }
+
+        /* Canvas full khung điện thoại */
+        #canvas-container {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body>
+
+<div id="mobile-viewport">
+    <!-- Nền ánh sáng cực quang mờ -->
+    <div class="ambient-bg">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+    </div>
+
+    <!-- Canvas cho hiệu ứng hạt tim, pháo sáng & vườn hoa điện tử sinh học -->
+    <div id="canvas-container">
+        <canvas id="flowerCanvas"></canvas>
+    </div>
+
+    <!-- ==================== TẦNG 1: TRANG MỞ ĐẦU 12.12 ==================== -->
+    <section id="step-1" class="step-screen active">
+        <!-- Nhãn nằm gọn ngay dưới vùng Dynamic Island -->
+        <div class="w-full flex justify-center pt-1">
+            <div class="inline-flex items-center justify-center px-4 py-1.5 rounded-full bg-[#1e1233]/85 backdrop-blur-md border border-roseGlow/45 shadow-[0_0_16px_rgba(255,77,141,0.3)]">
+                <span class="text-xs font-bold tracking-wider text-amber-300">
+                    ✨ DEAL 12.12 ✨
+                </span>
+            </div>
+        </div>
+
+        <!-- Khối nội dung chính căn giữa màn hình dọc iPhone -->
+        <div class="glass-card w-full rounded-3xl p-6 text-center relative overflow-hidden my-auto">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-2/3 h-[2px] bg-gradient-to-r from-transparent via-roseGlow to-transparent"></div>
+
+            <div class="w-14 h-14 mx-auto mb-5 rounded-2xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 border border-pink-400/30 flex items-center justify-center shadow-inner">
+                <span class="text-2xl">💌</span>
+            </div>
+
+            <h1 class="text-[22px] font-bold leading-relaxed text-white tracking-tight">
+                Trở thành bạn gái của <span class="font-script text-[34px] text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-roseGlow to-amber-300 px-1">Thanh</span> vào 12.12 để nhận được ưu đãi, vui lòng nhấn để tiếp tục
+            </h1>
+        </div>
+
+        <!-- Nút bấm duy nhất đặt ở vùng ngón tay cái trên thanh Home Indicator -->
+        <div class="w-full pb-1">
+            <button id="btn-agree" class="pulse-btn w-full py-4 px-6 rounded-2xl font-bold text-lg text-white tracking-wide cursor-pointer flex items-center justify-center gap-2.5 shadow-xl">
+                <span>Chị đồng ýyyyyy</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==================== TẦNG 2: THẺ VOUCHER ƯU ĐÃI & HỎI NHẬN HOA ==================== -->
+    <section id="step-2" class="step-screen justify-center">
+        <div class="glass-card holo-voucher w-full rounded-3xl p-5 text-center relative my-auto">
+            <!-- Header chúc mừng -->
+            <div class="mb-4 relative z-10">
+                <div class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-400/35 text-amber-300 text-[11px] font-bold uppercase tracking-widest mb-2.5">
+                    VIP VOUCHER • 12.12
+                </div>
+                <h2 class="text-[15px] font-medium text-white/85 leading-snug">
+                    Chúc mừng chị đã nhận được ưu đãi
+                </h2>
+                <p class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-pink-200 via-roseGlow to-amber-200 mt-1">
+                    Được yêu thương mỗi ngàyyy
+                </p>
+            </div>
+
+            <!-- Thẻ Voucher kỹ thuật số -->
+            <div class="bg-gradient-to-br from-white/10 to-white/5 border border-pink-400/35 rounded-2xl p-4 mb-5 text-left relative z-10 shadow-inner">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-[11px] font-semibold uppercase tracking-wider text-pink-300">Đặc quyền Premium</span>
+                    <span class="text-[11px] font-bold text-amber-300">★ 12.12</span>
+                </div>
+
+                <!-- Đường cắt nét đứt kiểu voucher -->
+                <div class="voucher-cutout my-3 border-t border-dashed border-white/30"></div>
+
+                <!-- 3 dòng thông tin chi tiết căn chỉnh thẳng hàng đẹp mắt -->
+                <div class="space-y-2.5 pt-1 text-[13.5px] leading-snug">
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-amber-300 text-base leading-none mt-0.5 shrink-0">✦</span>
+                        <div>
+                            <span class="text-white/75">Giá trị sử dụng: </span>
+                            <span class="font-bold text-amber-300">Cả đờiii</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-amber-300 text-base leading-none mt-0.5 shrink-0">✦</span>
+                        <div>
+                            <span class="text-white/75">Chị sẽ nhận được: </span>
+                            <span class="font-bold text-amber-300">Hoa, quà và nhiều thứ khácc</span>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-2.5">
+                        <span class="text-pink-400 text-base leading-none mt-0.5 shrink-0">✦</span>
+                        <div>
+                            <span class="text-white/75">Đối tượng áp dụng: </span>
+                            <span class="font-bold text-pink-300">Bạn gái của Thanh</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Câu hỏi hẹn hò -->
+            <p class="text-[15.5px] font-semibold text-white/95 mb-4 leading-relaxed relative z-10">
+                Trong dịp hẹn hò tới chị có tiện để nhận hoa không?
+            </p>
+
+            <!-- 2 Nút lựa chọn to rõ chuẩn ngón tay cái -->
+            <div class="flex flex-col gap-3 relative z-10">
+                <button id="btn-yes-flower" class="pulse-btn w-full py-3.5 px-5 rounded-2xl font-bold text-white text-base cursor-pointer flex items-center justify-center gap-2">
+                    <span>Chị cóooooo</span>
+                </button>
+                <button id="btn-no-flower" class="w-full min-h-[52px] py-3.5 px-5 rounded-2xl font-semibold text-white/90 text-base bg-white/10 active:bg-white/20 border border-white/20 cursor-pointer transition-all active:scale-95">
+                    Chị hong tiện lắm...
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== TẦNG 3: HOA ĐIỆN TỬ & "IUUUUU" ==================== -->
+    <section id="step-3" class="step-screen pointer-events-none">
+        <!-- Dòng nhắn nhỏ dễ thương ở trên cùng nằm dưới Dynamic Island -->
+        <div class="w-full flex justify-center pt-1 z-30">
+            <p id="final-subtitle" class="inline-block px-4 py-1.5 rounded-full bg-[#120a24]/85 backdrop-blur-md border border-pink-400/35 text-xs font-medium text-pink-100 shadow-lg text-center max-w-[92%]">
+                Hoa sẽ trên đường tới tay chị thuiii 🌸
+            </p>
+        </div>
+
+        <!-- Vị trí trung tâm phía trên cụm hoa -->
+        <div class="text-center z-30 px-4 select-none my-auto -translate-y-14">
+            <div class="inline-block px-3.5 py-0.5 mb-2 rounded-full bg-amber-300/15 border border-amber-300/35 text-amber-200 text-xs font-bold tracking-widest">
+                12.12
+            </div>
+            <h1 class="neon-love-text font-script text-[76px] sm:text-8xl font-bold tracking-wide leading-none pb-2">
+                iuuuuu
+            </h1>
+        </div>
+
+        <!-- Gợi ý chạm màn hình ở đáy nằm trên thanh Home Indicator -->
+        <div class="w-full text-center z-30 pb-1 pointer-events-none">
+            <span class="inline-block text-[11px] tracking-wide text-pink-200/95 bg-[#120a24]/85 backdrop-blur-md border border-white/15 px-4 py-1.5 rounded-full shadow-md">
+                Chạm vào màn hình để nở thêm hoa ✨
+            </span>
+        </div>
+    </section>
+</div>
+
+    <script>
+        /**
+         * Engine đồ họa vườn hoa điện tử sinh học phát sáng 60-120fps trên iPhone ProMotion:
+         * - Sử dụng Offscreen Canvas Pre-rendering để render sắc nét ở DPR gốc của iPhone (Retina 2x/3x)
+         * - Hỗ trợ cảm ứng đa điểm tức thì không trễ nhịp
+         */
+        (function () {
+            const viewport = document.getElementById('mobile-viewport');
+            const step1 = document.getElementById('step-1');
+            const step2 = document.getElementById('step-2');
+            const step3 = document.getElementById('step-3');
+            const finalSubtitle = document.getElementById('final-subtitle');
+
+            const btnAgree = document.getElementById('btn-agree');
+            const btnYesFlower = document.getElementById('btn-yes-flower');
+            const btnNoFlower = document.getElementById('btn-no-flower');
+
+            const canvas = document.getElementById('flowerCanvas');
+            const ctx = canvas.getContext('2d', { alpha: true });
+
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let isStep3Active = false;
+
+            const sparkles = [];
+            const floatingParticles = [];
+            const digitalFlowers = [];
+            const MAX_FLOWERS = 32;
+            const MAX_AMBIENT = 30;
+
+            // Bảng màu neon sinh học rực rỡ trên màn hình OLED iPhone
+            const flowerPalettes = [
+                { core: '#fde047', inner: '#ff4d8d', outer: '#a855f7', stem: '#2dd4bf', glow: 'rgba(255, 77, 141, 0.55)' },
+                { core: '#fef08a', inner: '#2dd4bf', outer: '#3b82f6', stem: '#34d399', glow: 'rgba(45, 212, 191, 0.55)' },
+                { core: '#fde047', inner: '#e879f9', outer: '#7e22ce', stem: '#2dd4bf', glow: 'rgba(232, 121, 249, 0.55)' },
+                { core: '#ffffff', inner: '#fb7185', outer: '#c026d3', stem: '#5eead4', glow: 'rgba(251, 113, 133, 0.55)' }
+            ];
+
+            // =========================================================================
+            // 1. HỆ THỐNG PRE-RENDER OFFSCREEN SPRITES SẮC NÉT CHO MÀN HÌNH RETINA
+            // =========================================================================
+            const flowerSprites = [];
+            const heartSprites = {};
+            const orbSprites = {};
+
+            function createFlowerSprite(palette, petals) {
+                const size = 320;
+                const half = size / 2;
+                const maxR = 118;
+                const off = document.createElement('canvas');
+                off.width = size;
+                off.height = size;
+                const octx = off.getContext('2d');
+
+                octx.translate(half, half);
+                octx.globalCompositeOperation = 'lighter';
+
+                // Vòng hào quang nền mềm mại
+                const bgGlow = octx.createRadialGradient(0, 0, 0, 0, 0, maxR * 1.32);
+                bgGlow.addColorStop(0, palette.glow);
+                bgGlow.addColorStop(0.55, 'rgba(168, 85, 247, 0.16)');
+                bgGlow.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                octx.fillStyle = bgGlow;
+                octx.beginPath();
+                octx.arc(0, 0, maxR * 1.32, 0, Math.PI * 2);
+                octx.fill();
+
+                // Vẽ 3 lớp cánh hoa điện tử sắc nét
+                const layers = 3;
+                for (let layer = layers; layer >= 1; layer--) {
+                    const r = maxR * (layer / layers);
+                    const layerRotation = (layer % 2 === 0) ? (Math.PI / petals) : 0;
+
+                    octx.save();
+                    octx.rotate(layerRotation);
+
+                    for (let i = 0; i < petals; i++) {
+                        const angle = (i * Math.PI * 2) / petals;
+                        octx.save();
+                        octx.rotate(angle);
+
+                        const petalGrad = octx.createLinearGradient(0, 0, r, 0);
+                        petalGrad.addColorStop(0, palette.core);
+                        petalGrad.addColorStop(0.55, palette.inner);
+                        petalGrad.addColorStop(1, palette.outer);
+
+                        octx.beginPath();
+                        octx.moveTo(0, 0);
+                        octx.bezierCurveTo(r * 0.36, -r * 0.36, r * 0.85, -r * 0.22, r, 0);
+                        octx.bezierCurveTo(r * 0.85, r * 0.22, r * 0.36, r * 0.36, 0, 0);
+
+                        octx.globalAlpha = 0.28;
+                        octx.fillStyle = petalGrad;
+                        octx.fill();
+
+                        octx.globalAlpha = 0.94;
+                        octx.strokeStyle = petalGrad;
+                        octx.lineWidth = layer === 1 ? 2.8 : 2.0;
+                        octx.stroke();
+
+                        if (layer === layers) {
+                            octx.beginPath();
+                            octx.moveTo(0, 0);
+                            octx.lineTo(r * 0.78, 0);
+                            octx.strokeStyle = palette.core;
+                            octx.lineWidth = 1.4;
+                            octx.globalAlpha = 0.7;
+                            octx.stroke();
+
+                            octx.fillStyle = '#ffffff';
+                            octx.globalAlpha = 0.98;
+                            octx.beginPath();
+                            octx.arc(r * 0.8, 0, 3, 0, Math.PI * 2);
+                            octx.fill();
+                        }
+
+                        octx.restore();
+                    }
+                    octx.restore();
+                }
+
+                // Nhụy vàng phát quang trung tâm
+                octx.globalAlpha = 1;
+                const coreGlow = octx.createRadialGradient(0, 0, 0, 0, 0, 22);
+                coreGlow.addColorStop(0, '#ffffff');
+                coreGlow.addColorStop(0.35, palette.core);
+                coreGlow.addColorStop(1, 'rgba(253, 224, 71, 0)');
+                octx.fillStyle = coreGlow;
+                octx.beginPath();
+                octx.arc(0, 0, 22, 0, Math.PI * 2);
+                octx.fill();
+
+                return { canvas: off, baseRadius: maxR };
+            }
+
+            function createParticleSprites() {
+                const colors = ['#ff4d8d', '#a855f7', '#fbbf24', '#2dd4bf', '#ffffff'];
+                colors.forEach(color => {
+                    // Sprite đom đóm phát sáng
+                    const orbSize = 28;
+                    const orb = document.createElement('canvas');
+                    orb.width = orbSize;
+                    orb.height = orbSize;
+                    const octx = orb.getContext('2d');
+                    const grad = octx.createRadialGradient(14, 14, 0, 14, 14, 13);
+                    grad.addColorStop(0, '#ffffff');
+                    grad.addColorStop(0.35, color);
+                    grad.addColorStop(1, 'rgba(0,0,0,0)');
+                    octx.fillStyle = grad;
+                    octx.fillRect(0, 0, orbSize, orbSize);
+                    orbSprites[color] = orb;
+
+                    // Sprite trái tim nhỏ phát sáng
+                    const hSize = 32;
+                    const hCan = document.createElement('canvas');
+                    hCan.width = hSize;
+                    hCan.height = hSize;
+                    const hctx = hCan.getContext('2d');
+                    hctx.translate(hSize / 2, 8);
+                    hctx.fillStyle = color;
+                    const s = 15;
+                    const topH = s * 0.3;
+                    hctx.beginPath();
+                    hctx.moveTo(0, topH);
+                    hctx.bezierCurveTo(0, 0, -s / 2, 0, -s / 2, topH);
+                    hctx.bezierCurveTo(-s / 2, (s + topH) / 2, 0, (s + topH) / 1.4, 0, s);
+                    hctx.bezierCurveTo(0, (s + topH) / 1.4, s / 2, (s + topH) / 2, s / 2, topH);
+                    hctx.bezierCurveTo(s / 2, 0, 0, 0, 0, topH);
+                    hctx.closePath();
+                    hctx.fill();
+                    heartSprites[color] = hCan;
+                });
+            }
+
+            function initSprites() {
+                flowerPalettes.forEach(pal => {
+                    flowerSprites.push(createFlowerSprite(pal, 6));
+                    flowerSprites.push(createFlowerSprite(pal, 8));
+                });
+                createParticleSprites();
+            }
+
+            // Đồng bộ kích thước canvas sắc nét theo chuẩn Retina iPhone
+            function handleResize() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+                width = viewport.clientWidth;
+                height = viewport.clientHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+            window.addEventListener('resize', handleResize);
+
+            // =========================================================================
+            // 2. CÁC LỚP ĐỐI TƯỢNG HIỆU ỨNG MƯỢT MÀ
+            // =========================================================================
+
+            class Sparkle {
+                constructor(x, y, color, isHeart = false) {
+                    this.x = x;
+                    this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 4.5 + 1.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed - 1.8;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.02 + 0.015;
+                    this.scale = isHeart ? (Math.random() * 0.5 + 0.65) : (Math.random() * 0.6 + 0.5);
+                    this.sprite = isHeart ? heartSprites[color] : orbSprites[color];
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.06;
+                    this.vx *= 0.98;
+                    this.alpha -= this.decay;
+                }
+                draw(ctx) {
+                    if (this.alpha <= 0) return;
+                    const drawSize = this.sprite.width * this.scale;
+                    ctx.globalAlpha = this.alpha;
+                    ctx.drawImage(this.sprite, this.x - drawSize * 0.5, this.y - drawSize * 0.5, drawSize, drawSize);
+                }
+            }
+
+            class AmbientParticle {
+                constructor() {
+                    this.reset(true);
+                }
+                reset(randomY = false) {
+                    this.x = Math.random() * width;
+                    this.y = randomY ? Math.random() * height : height + 12;
+                    this.isHeart = Math.random() < 0.3;
+                    this.scale = this.isHeart ? (Math.random() * 0.42 + 0.52) : (Math.random() * 0.45 + 0.35);
+                    this.vx = (Math.random() - 0.5) * 0.3;
+                    this.vy = -Math.random() * 0.55 - 0.16;
+                    this.alpha = Math.random() * 0.58 + 0.22;
+                    this.pulseSpeed = Math.random() * 0.03 + 0.012;
+                    this.phase = Math.random() * Math.PI * 2;
+                    const colors = ['#ff4d8d', '#a855f7', '#fbbf24', '#2dd4bf'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    this.sprite = this.isHeart ? heartSprites[color] : orbSprites[color];
+                }
+                update() {
+                    this.x += this.vx + Math.sin(this.phase) * 0.14;
+                    this.y += this.vy;
+                    this.phase += this.pulseSpeed;
+                    if (this.y < -20 || this.x < -20 || this.x > width + 20) {
+                        this.reset(false);
+                    }
+                }
+                draw(ctx) {
+                    const currentAlpha = this.alpha * (0.65 + 0.35 * Math.sin(this.phase));
+                    const drawSize = this.sprite.width * this.scale;
+                    ctx.globalAlpha = currentAlpha;
+                    ctx.drawImage(this.sprite, this.x - drawSize * 0.5, this.y - drawSize * 0.5, drawSize, drawSize);
+                }
+            }
+
+            class DigitalFlower {
+                constructor(targetX, targetY, maxRadius, delay = 0, withStem = true) {
+                    this.targetX = targetX;
+                    this.targetY = targetY;
+                    this.startX = targetX + (Math.random() - 0.5) * 34;
+                    this.startY = height + 15;
+                    this.ctrlX = (this.startX + this.targetX) / 2 + (Math.random() - 0.5) * 46;
+                    this.ctrlY = (this.startY + this.targetY) / 2;
+                    this.withStem = withStem;
+
+                    this.maxRadius = maxRadius || (width * (0.14 + Math.random() * 0.07));
+                    this.stemProgress = withStem ? 0 : 1;
+                    this.bloomProgress = 0;
+                    this.delay = delay;
+                    this.stemSpeed = 0.028 + Math.random() * 0.01;
+                    this.growthSpeed = 0.022 + Math.random() * 0.008;
+
+                    this.rotation = Math.random() * Math.PI * 2;
+                    this.rotSpeed = (Math.random() - 0.5) * 0.005;
+                    this.swayPhase = Math.random() * Math.PI * 2;
+                    this.pulsePhase = Math.random() * Math.PI * 2;
+
+                    const palIndex = Math.floor(Math.random() * flowerPalettes.length);
+                    this.palette = flowerPalettes[palIndex];
+                    this.spriteObj = flowerSprites[palIndex * 2 + (Math.random() < 0.5 ? 0 : 1)];
+                }
+
+                update() {
+                    if (this.delay > 0) {
+                        this.delay--;
+                        return;
+                    }
+                    if (this.stemProgress < 1) {
+                        this.stemProgress += this.stemSpeed;
+                        if (this.stemProgress > 1) this.stemProgress = 1;
+                    } else if (this.bloomProgress < 1) {
+                        this.bloomProgress += this.growthSpeed;
+                        if (this.bloomProgress > 1) this.bloomProgress = 1;
+                    }
+                    this.rotation += this.rotSpeed;
+                    this.swayPhase += 0.025;
+                    this.pulsePhase += 0.04;
+                }
+
+                easeOutCubic(t) {
+                    return 1 - Math.pow(1 - t, 3);
+                }
+
+                getQuadraticPoint(t, swayOffset) {
+                    const invT = 1 - t;
+                    const tipX = this.targetX + swayOffset;
+                    const x = invT * invT * this.startX + 2 * invT * t * this.ctrlX + t * t * tipX;
+                    const y = invT * invT * this.startY + 2 * invT * t * this.ctrlY + t * t * this.targetY;
+                    return { x, y };
+                }
+
+                draw(ctx) {
+                    if (this.delay > 0) return;
+
+                    const swayOffset = Math.sin(this.swayPhase) * (this.withStem ? 5 : 2.5);
+
+                    // 1. Vẽ thân cây phát quang uốn lượn dọc màn hình iPhone
+                    if (this.withStem && this.stemProgress > 0) {
+                        const sEase = this.easeOutCubic(this.stemProgress);
+                        const steps = 16;
+                        const maxStep = Math.max(1, Math.floor(steps * sEase));
+
+                        ctx.globalAlpha = 0.88;
+                        ctx.beginPath();
+                        ctx.moveTo(this.startX, this.startY);
+                        for (let i = 1; i <= maxStep; i++) {
+                            const pt = this.getQuadraticPoint(i / steps, swayOffset);
+                            ctx.lineTo(pt.x, pt.y);
+                        }
+                        ctx.strokeStyle = this.palette.stem;
+                        ctx.lineWidth = 2;
+                        ctx.stroke();
+
+                        // Lá ánh sáng dọc thân cây
+                        if (sEase > 0.55) {
+                            const leafPt = this.getQuadraticPoint(0.55, swayOffset);
+                            ctx.save();
+                            ctx.translate(leafPt.x, leafPt.y);
+                            ctx.rotate(-0.45);
+                            ctx.beginPath();
+                            ctx.ellipse(9, 0, 10 * sEase, 3.8 * sEase, 0, 0, Math.PI * 2);
+                            ctx.fillStyle = 'rgba(45, 212, 191, 0.28)';
+                            ctx.fill();
+                            ctx.strokeStyle = this.palette.stem;
+                            ctx.lineWidth = 1.1;
+                            ctx.stroke();
+                            ctx.restore();
+                        }
+                    }
+
+                    // 2. Render hoa điện tử phát sáng rực rỡ
+                    if (this.bloomProgress > 0) {
+                        const eased = this.easeOutCubic(this.bloomProgress);
+                        const breathe = 1 + Math.sin(this.pulsePhase) * 0.045;
+                        const scale = (this.maxRadius / this.spriteObj.baseRadius) * eased * breathe;
+                        const drawSize = this.spriteObj.canvas.width * scale;
+
+                        ctx.save();
+                        ctx.globalAlpha = eased;
+                        ctx.translate(this.targetX + swayOffset, this.targetY);
+                        ctx.rotate(this.rotation);
+                        ctx.drawImage(
+                            this.spriteObj.canvas,
+                            -drawSize * 0.5,
+                            -drawSize * 0.5,
+                            drawSize,
+                            drawSize
+                        );
+                        ctx.restore();
+                    }
+                }
+            }
+
+            function spawnSparkleBurst(x, y, count = 26, includeHearts = true) {
+                const colors = ['#ff4d8d', '#fbbf24', '#a855f7', '#ffffff', '#2dd4bf'];
+                for (let i = 0; i < count; i++) {
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    const isHeart = includeHearts && (i % 3 === 0);
+                    sparkles.push(new Sparkle(x, y, color, isHeart));
+                }
+            }
+
+            // Bố cục vườn hoa cân đối nửa dưới màn hình dọc 19.5:9 của iPhone
+            function initDigitalFlowerGarden() {
+                digitalFlowers.length = 0;
+
+                const gardenLayout = [
+                    { x: width * 0.50, y: height * 0.55, r: width * 0.20, d: 0 },
+                    { x: width * 0.23, y: height * 0.62, r: width * 0.17, d: 8 },
+                    { x: width * 0.77, y: height * 0.61, r: width * 0.17, d: 14 },
+                    { x: width * 0.35, y: height * 0.74, r: width * 0.18, d: 20 },
+                    { x: width * 0.66, y: height * 0.75, r: width * 0.18, d: 26 },
+                    { x: width * 0.16, y: height * 0.81, r: width * 0.15, d: 32 },
+                    { x: width * 0.84, y: height * 0.80, r: width * 0.15, d: 38 },
+                    { x: width * 0.50, y: height * 0.83, r: width * 0.16, d: 44 }
+                ];
+
+                gardenLayout.forEach(p => {
+                    digitalFlowers.push(new DigitalFlower(p.x, p.y, p.r, p.d, true));
+                });
+            }
+
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                ctx.globalCompositeOperation = 'lighter';
+
+                for (let i = 0; i < floatingParticles.length; i++) {
+                    floatingParticles[i].update();
+                    floatingParticles[i].draw(ctx);
+                }
+
+                if (isStep3Active) {
+                    for (let i = 0; i < digitalFlowers.length; i++) {
+                        digitalFlowers[i].update();
+                        digitalFlowers[i].draw(ctx);
+                    }
+                }
+
+                for (let i = sparkles.length - 1; i >= 0; i--) {
+                    sparkles[i].update();
+                    sparkles[i].draw(ctx);
+                    if (sparkles[i].alpha <= 0) {
+                        sparkles.splice(i, 1);
+                    }
+                }
+
+                ctx.globalAlpha = 1;
+                ctx.globalCompositeOperation = 'source-over';
+                requestAnimationFrame(animate);
+            }
+
+            function getLocalCoords(clientX, clientY) {
+                const rect = viewport.getBoundingClientRect();
+                return {
+                    x: clientX - rect.left,
+                    y: clientY - rect.top
+                };
+            }
+
+            btnAgree.addEventListener('click', () => {
+                const btnRect = btnAgree.getBoundingClientRect();
+                const pos = getLocalCoords(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2);
+                spawnSparkleBurst(pos.x, pos.y, 28, true);
+
+                step1.classList.remove('active');
+                step1.classList.add('exit');
+
+                setTimeout(() => {
+                    step2.classList.add('active');
+                }, 160);
+            });
+
+            function goToStep3(choiceText, event) {
+                const btnRect = event.currentTarget.getBoundingClientRect();
+                const pos = getLocalCoords(btnRect.left + btnRect.width / 2, btnRect.top + btnRect.height / 2);
+                spawnSparkleBurst(pos.x, pos.y, 34, true);
+
+                finalSubtitle.textContent = choiceText;
+
+                step2.classList.remove('active');
+                step2.classList.add('exit');
+
+                setTimeout(() => {
+                    isStep3Active = true;
+                    initDigitalFlowerGarden();
+                    step3.classList.add('active');
+                }, 180);
+            }
+
+            btnYesFlower.addEventListener('click', (e) => {
+                goToStep3('Hoa sẽ trên đường tới tay chị thuiii 🌸', e);
+            });
+
+            btnNoFlower.addEventListener('click', (e) => {
+                goToStep3('hong sao hết, chị là món quà lớn nhất của em ròiii', e);
+            });
+
+            function handleCanvasTap(clientX, clientY) {
+                if (!isStep3Active) return;
+                const pos = getLocalCoords(clientX, clientY);
+                if (digitalFlowers.length >= MAX_FLOWERS) {
+                    digitalFlowers.shift();
+                }
+                const randomRadius = width * (0.13 + Math.random() * 0.08);
+                digitalFlowers.push(new DigitalFlower(pos.x, pos.y, randomRadius, 0, false));
+                spawnSparkleBurst(pos.x, pos.y, 16, true);
+            }
+
+            canvas.addEventListener('click', (e) => {
+                handleCanvasTap(e.clientX, e.clientY);
+            });
+
+            canvas.addEventListener('touchstart', (e) => {
+                if (e.touches.length > 0) {
+                    handleCanvasTap(e.touches[0].clientX, e.touches[0].clientY);
+                }
+            }, { passive: true });
+
+            // Khởi chạy ngay lập tức
+            initSprites();
+            handleResize();
+            for (let i = 0; i < MAX_AMBIENT; i++) {
+                floatingParticles.push(new AmbientParticle());
+            }
+            animate();
+        })();
+    </script>
+</body>
+</html>
